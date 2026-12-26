@@ -1,0 +1,65 @@
+[package]
+name = "ezps"
+version = "1.0.0"
+edition = "2024"
+description = "A PlayStation (PS1) emulator written from scratch: one binary, no BIOS file needed, with its own UI."
+license = "MIT"
+publish = false
+
+# Single crate, one binary. Modules per hardware block, no workspace.
+
+[lib]
+name = "ezps"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ezps"
+path = "src/main.rs"
+
+[dependencies]
+png = "0.18"
+
+# Names for OpenGL's functions, for `gl`.
+[dependencies.glow]
+version = "0.16"
+optional = true
+
+# The default build is headless and has no GUI dependencies. `--features window`
+# adds a minifb window and the self-drawn launcher.
+[dependencies.minifb]
+version = "0.29"
+optional = true
+
+# Sound on Windows. Linux pipes to the desktop's player (pacat, pw-cat or
+# aplay), so nothing is needed (or built) there.
+[target.'cfg(windows)'.dependencies.cpal]
+version = "0.18"
+optional = true
+default-features = false
+
+# Sound on Android (the `android/` app turns this on).
+# `realtime` asks for the short way to the speaker.
+[target.'cfg(target_os = "android")'.dependencies.cpal]
+version = "0.18"
+optional = true
+default-features = false
+features = ["realtime"]
+
+[features]
+default = []
+window = ["dep:minifb", "dep:cpal", "gl"]
+android = ["dep:cpal", "gl"]
+# Drawing on the graphics chip. OpenGL itself is opened when it is wanted.
+gl = ["dep:glow"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+overflow-checks = false
+
+[profile.dev]
+# The emulator itself runs in the tests.
+opt-level = 2

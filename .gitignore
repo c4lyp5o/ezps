@@ -1,0 +1,14 @@
+/target
+/target-prof
+/target-pgo
+*.bin
+!/tests/data/*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.pbp
+*.exe
+*.mcr
+*.state
+/screens
