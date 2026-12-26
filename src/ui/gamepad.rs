@@ -3,7 +3,9 @@
 //! keyboard is the only pad. The first pad found plays
 //! first, the second one second.
 
-use super::pad::{PadButtons, PadState};
+#[cfg(any(target_os = "linux", windows))]
+use super::pad::PadButtons;
+use super::pad::PadState;
 
 /// All connected gamepads, polled once per window tick.
 pub struct Gamepads {
@@ -378,7 +380,7 @@ mod imp {
             Self
         }
 
-        pub fn poll(&mut self) -> PadButtons {
+        pub fn poll(&mut self) -> Vec<PadState> {
             Vec::new()
         }
     }
