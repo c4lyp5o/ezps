@@ -243,7 +243,8 @@ from a console. Dots that differ:
 - No `.chd`, `.pbp`, `.ecm`, `.m3u` or subchannel (`.sbi`) files.
 - The movie decoder's rounding is off by one step in places. In the tests that
   read its output without DMA some dots differ by more.
-- The macOS and Linux arm64 builds have not been made or run yet.
+- Nobody has played on the macOS and Linux arm64 builds yet: only the automatic
+  tests run there.
 - No link cable, multitap, light gun, mouse or rumble.
 - Acceleration: textures made by drawing are read at the console's own size, and
   there is none on macOS.
